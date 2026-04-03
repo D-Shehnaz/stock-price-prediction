@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Stock Price Prediction</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>Stock Price Prediction System</h1>
+
+<form action="/predict" method="post">
+
+<label>Stock Symbol</label>
+<input type="text" name="ticker" placeholder="AAPL" required>
+
+<label>Start Date</label>
+<input type="date" name="start" required>
+
+<label>End Date</label>
+<input type="date" name="end" required>
+
+<label>Prediction Days</label>
+<input type="number" name="days" required>
+
+<button type="submit">Predict</button>
+
+</form>
+
+</body>
+</html>

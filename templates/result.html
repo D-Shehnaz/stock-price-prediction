@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Prediction Result</title>
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+</head>
+
+<body>
+
+<h2>Historical Stock Price</h2>
+
+<div id="chart"></div>
+
+<script>
+
+var graphs = {{graphJSON | safe}};
+Plotly.plot("chart",graphs,{});
+
+</script>
+
+
+<h2>Future Predicted Prices</h2>
+
+<ul>
+
+{% for price in future %}
+
+<li>{{price}}</li>
+
+{% endfor %}
+
+</ul>
+
+
+<h2>Evaluation Metrics</h2>
+
+<p>Linear Regression MAE: {{metrics.LR_MAE}}</p>
+<p>Linear Regression RMSE: {{metrics.LR_RMSE}}</p>
+<p>Linear Regression R2: {{metrics.LR_R2}}</p>
+
+<p>Random Forest MAE: {{metrics.RF_MAE}}</p>
+<p>Random Forest RMSE: {{metrics.RF_RMSE}}</p>
+<p>Random Forest R2: {{metrics.RF_R2}}</p>
+
+</body>
+</html>
